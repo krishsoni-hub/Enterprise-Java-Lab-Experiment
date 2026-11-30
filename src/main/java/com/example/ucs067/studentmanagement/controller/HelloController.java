@@ -2,7 +2,9 @@ package com.example.ucs067.studentmanagement.controller;
 
 import java.util.List;
 
+import com.example.ucs067.studentmanagement.Course;
 import com.example.ucs067.studentmanagement.Student;
+import com.example.ucs067.studentmanagement.repository.CourseRepository;
 import com.example.ucs067.studentmanagement.repository.StudentRepository;
 
 import org.springframework.data.domain.Page;
@@ -21,9 +23,19 @@ import org.springframework.web.bind.annotation.RestController;
 public class HelloController {
 
     private final StudentRepository studentRepository;
+    private final CourseRepository courseRepository;
 
-    public HelloController(StudentRepository studentRepository) {
+    public HelloController(
+            StudentRepository studentRepository,
+            CourseRepository courseRepository) {
+
         this.studentRepository = studentRepository;
+        this.courseRepository = courseRepository;
+    }
+
+    @GetMapping("/courses")
+    public List<Course> getCourses() {
+        return courseRepository.findAll();
     }
 
     @GetMapping("/hello")
