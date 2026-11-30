@@ -1,5 +1,6 @@
 package com.example.ucs067.studentmanagement;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,6 +19,7 @@ public class Course {
     private int credits;
 
     @ManyToOne
+    @JsonBackReference
     private Student student;
 
     public Course() {

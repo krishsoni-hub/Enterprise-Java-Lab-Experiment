@@ -38,6 +38,20 @@ public class HelloController {
         return courseRepository.findAll();
     }
 
+    @PostMapping("/students/{studentId}/courses")
+    public ResponseEntity<Course> addCourseToStudent(
+            @PathVariable int studentId,
+            @RequestBody Course course) {
+
+        return studentRepository.findById(studentId)
+                .map(student -> {
+                    course.setStudent(student);
+                    Course savedCourse = courseRepository.save(course);
+                    return ResponseEntity.ok(savedCourse);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @GetMapping("/hello")
     public String hello() {
         return "Hello, Spring Boot!";
