@@ -7,6 +7,7 @@ import com.example.ucs067.studentmanagement.repository.StudentRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -111,5 +112,11 @@ public class HelloController {
     @GetMapping("/students/page")
     public Page<Student> getStudentsPage(Pageable pageable) {
         return studentRepository.findAll(pageable);
+    }
+
+    // GET students sorted by name
+    @GetMapping("/students/sort/name")
+    public List<Student> getStudentsSortedByName() {
+        return studentRepository.findAll(Sort.by("name"));
     }
 }
