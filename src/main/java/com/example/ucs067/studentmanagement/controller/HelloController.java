@@ -5,6 +5,8 @@ import java.util.List;
 import com.example.ucs067.studentmanagement.Student;
 import com.example.ucs067.studentmanagement.repository.StudentRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -103,5 +105,11 @@ public class HelloController {
     @GetMapping("/students/search/email/{email}")
     public List<Student> searchByEmail(@PathVariable String email) {
         return studentRepository.findByEmail(email);
+    }
+
+    // GET students with pagination
+    @GetMapping("/students/page")
+    public Page<Student> getStudentsPage(Pageable pageable) {
+        return studentRepository.findAll(pageable);
     }
 }
